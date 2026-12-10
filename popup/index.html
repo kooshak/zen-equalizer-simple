@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Zen Equalizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <label class="chk"><input type="checkbox" id="enabled"><span>Enable Equalizer</span></label>
+    <label class="chk"><input type="checkbox" id="persistent"><span>Persistent</span></label>
+    <span class="grow"></span>
+    <label class="pick">Presets<select id="presets"></select></label>
+</header>
+
+<section class="rack">
+    <div class="axis"><span>+20 dB</span><span>0 dB</span><span>-20 dB</span></div>
+    <div id="preamp" class="slot"></div>
+    <div class="sep"></div>
+    <div id="bands" class="bands"></div>
+</section>
+
+<section class="row">
+    <button id="reset">Reset Preamp</button>
+    <span id="status" class="status"></span>
+    <span class="grow"></span>
+    <label class="chk"><input type="checkbox" id="mono"><span>Mono</span></label>
+    <div class="balance">
+        <span class="end">(L)</span>
+        <div id="pan" class="hslider" role="slider" tabindex="0"
+             aria-label="Balance" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+            <div class="hfill"></div><div class="hcap"></div>
+        </div>
+        <span class="end">(R)</span>
+    </div>
+</section>
+
+<footer>
+    <label class="pick">Profile<select id="profile"></select></label>
+    <button id="store">Store as Profile</button>
+    <button id="remove">Delete Profile</button>
+    <span id="namebox" class="namebox" hidden>
+      <input id="pname" type="text" maxlength="32" placeholder="Profile name" autocomplete="off">
+      <button id="save" class="primary">Save</button>
+      <button id="cancel">Cancel</button>
+    </span>
+</footer>
+
+<script src="../bands.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

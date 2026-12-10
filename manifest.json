@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Zen Equalizer",
+  "version": "1.0.0",
+  "description": "Minimal 11-band audio equalizer with preamp, balance and mono. No telemetry, no network requests.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{058826a6-97a3-4262-8a78-2bd936ff5193}",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"],
+        "optional": []
+      }
+    }
+  },
+  "homepage_url": "https://github.com/kooshak/zen-equalizer-simple",
+  "developer": { "name": "kczk" },
+  "icons": { "48": "icons/icon.svg", "96": "icons/icon.svg" },
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "scripts": ["background.js"] },
+  "action": {
+    "default_title": "Zen Equalizer",
+    "default_popup": "popup/index.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "commands": {
+    "toggle": {
+      "suggested_key": { "default": "Alt+Shift+E" },
+      "description": "Toggle the equalizer"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["bands.js", "inject/isolated.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["bands.js", "inject/main.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    }
+  ]
+}
